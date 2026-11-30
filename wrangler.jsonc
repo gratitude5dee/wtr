@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wtr",
-  "main": ".open-next/worker.js",
+  "main": "cloudflare/worker.js",
   "compatibility_date": "2026-10-01",
   "compatibility_flags": [
     "nodejs_compat"
@@ -16,13 +16,22 @@
       "bucket_name": "wtr-media"
     }
   ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "6334ae2e9d104872b22e5dfeb1058340",
+      "localConnectionString": "postgres://wtr:wtr@127.0.0.1:5432/wtr"
+    }
+  ],
   "vars": {
     "WTR_MEDIA_STORE": "r2",
     "WTR_TRACE_BASE_URL": "https://staging-api.storyprotocol.net",
     "WTR_TRACE_PROVIDER": "wtr",
     "WTR_TRACE_LEGAL_ENTITY": "WTR",
-    "WTR_RPC_URL": "https://testnet.rpc.story.foundation",
+    "WTR_RPC_URL": "https://aeneid.storyrpc.io",
     "WTR_EXPLORER_URL": "https://testnet.explorer.story.foundation",
-    "WTR_CDR_API_URL": "http://172.192.41.96:1317"
+    "WTR_CDR_API_URL": "http://172.192.41.96:1317",
+    "WTR_AUTH_DOMAIN": "wtr.wzrd.tech",
+    "WTR_DEMO_CREATOR": "wtr_demo"
   }
 }
